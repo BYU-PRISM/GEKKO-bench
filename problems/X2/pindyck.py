@@ -1,0 +1,172 @@
+"""pindyck
+
+Set:          X2, MINLPLib
+Application:  Production
+Type:         NLP, minimize
+Solver size:  112 variables (0 integer), 96 equations, 0 slacks
+Model:        112 variables, 96 constraints (96 equalities), 256 linear or quadratic nonzeros
+Features:     nonconvex; equality constraints only; nonlinear constraints; functions: division powers; fixed
+              variables
+Reference:    -1170.486285, best known (MINLPLib metadata)
+Checked:      model equals the source; same answer
+Source:       pindyck.nl
+"""
+from gekko import GEKKO
+
+
+def build(remote=False, relax=False):
+    m = GEKKO(remote=remote)
+    x = []
+    x += [m.Var(14, lb=0) for _ in range(16)]
+    x.append(m.Var(7, lb=0))
+    x.append(m.Var(14, lb=0))
+    x.append(m.Var(21, lb=0))
+    x.append(m.Var(28, lb=0))
+    x.append(m.Var(35, lb=0))
+    x.append(m.Var(42, lb=0))
+    x.append(m.Var(49, lb=0))
+    x.append(m.Var(56, lb=0))
+    x.append(m.Var(63, lb=0))
+    x.append(m.Var(70, lb=0))
+    x.append(m.Var(77, lb=0))
+    x.append(m.Var(84, lb=0))
+    x.append(m.Var(91, lb=0))
+    x.append(m.Var(98, lb=0))
+    x.append(m.Var(105, lb=0))
+    x.append(m.Var(112, lb=0))
+    x += [m.Var(11, lb=0) for _ in range(16)]
+    x.append(m.Var(489, lb=0))
+    x.append(m.Var(478, lb=0))
+    x.append(m.Var(467, lb=0))
+    x.append(m.Var(456, lb=0))
+    x.append(m.Var(445, lb=0))
+    x.append(m.Var(434, lb=0))
+    x.append(m.Var(423, lb=0))
+    x.append(m.Var(412, lb=0))
+    x.append(m.Var(401, lb=0))
+    x.append(m.Var(390, lb=0))
+    x.append(m.Var(379, lb=0))
+    x.append(m.Var(368, lb=0))
+    x.append(m.Var(357, lb=0))
+    x.append(m.Var(346, lb=0))
+    x.append(m.Var(335, lb=0))
+    x.append(m.Var(324, lb=0))
+    x.append(m.Param(18))
+    x += [m.Var(18, lb=0) for _ in range(16)]
+    x.append(m.Param(6.5))
+    x += [m.Var(7, lb=0) for _ in range(16)]
+    x.append(m.Param(0))
+    x.append(m.Param(500))
+    x += [m.Var(0) for _ in range(16)]
+    m.Equation(x[82] - 0.75*x[81] - 1.02**(-(0.142857142857143*x[16]))*(0.1*x[0] + 1.1) == 0)
+    m.Equation(x[83] - 0.75*x[82] - 1.02**(-(0.142857142857143*x[17]))*(0.1*x[1] + 1.1) == 0)
+    m.Equation(x[84] - 0.75*x[83] - 1.02**(-(0.142857142857143*x[18]))*(0.1*x[2] + 1.1) == 0)
+    m.Equation(x[85] - 0.75*x[84] - 1.02**(-(0.142857142857143*x[19]))*(0.1*x[3] + 1.1) == 0)
+    m.Equation(x[86] - 0.75*x[85] - 1.02**(-(0.142857142857143*x[20]))*(0.1*x[4] + 1.1) == 0)
+    m.Equation(x[87] - 0.75*x[86] - 1.02**(-(0.142857142857143*x[21]))*(0.1*x[5] + 1.1) == 0)
+    m.Equation(x[88] - 0.75*x[87] - 1.02**(-(0.142857142857143*x[22]))*(0.1*x[6] + 1.1) == 0)
+    m.Equation(x[89] - 0.75*x[88] - 1.02**(-(0.142857142857143*x[23]))*(0.1*x[7] + 1.1) == 0)
+    m.Equation(x[90] - 0.75*x[89] - 1.02**(-(0.142857142857143*x[24]))*(0.1*x[8] + 1.1) == 0)
+    m.Equation(x[91] - 0.75*x[90] - 1.02**(-(0.142857142857143*x[25]))*(0.1*x[9] + 1.1) == 0)
+    m.Equation(x[92] - 0.75*x[91] - 1.02**(-(0.142857142857143*x[26]))*(0.1*x[10] + 1.1) == 0)
+    m.Equation(x[93] - 0.75*x[92] - 1.02**(-(0.142857142857143*x[27]))*(0.1*x[11] + 1.1) == 0)
+    m.Equation(x[94] - 0.75*x[93] - 1.02**(-(0.142857142857143*x[28]))*(0.1*x[12] + 1.1) == 0)
+    m.Equation(x[95] - 0.75*x[94] - 1.02**(-(0.142857142857143*x[29]))*(0.1*x[13] + 1.1) == 0)
+    m.Equation(x[96] - 0.75*x[95] - 1.02**(-(0.142857142857143*x[30]))*(0.1*x[14] + 1.1) == 0)
+    m.Equation(x[97] - 0.75*x[96] - 1.02**(-(0.142857142857143*x[31]))*(0.1*x[15] + 1.1) == 0)
+    m.Equation(x[100] - (x[0] - 250/x[48])*x[32] == 0)
+    m.Equation(x[101] - (x[1] - 250/x[49])*x[33] == 0)
+    m.Equation(x[102] - (x[2] - 250/x[50])*x[34] == 0)
+    m.Equation(x[103] - (x[3] - 250/x[51])*x[35] == 0)
+    m.Equation(x[104] - (x[4] - 250/x[52])*x[36] == 0)
+    m.Equation(x[105] - (x[5] - 250/x[53])*x[37] == 0)
+    m.Equation(x[106] - (x[6] - 250/x[54])*x[38] == 0)
+    m.Equation(x[107] - (x[7] - 250/x[55])*x[39] == 0)
+    m.Equation(x[108] - (x[8] - 250/x[56])*x[40] == 0)
+    m.Equation(x[109] - (x[9] - 250/x[57])*x[41] == 0)
+    m.Equation(x[110] - (x[10] - 250/x[58])*x[42] == 0)
+    m.Equation(x[111] - (x[11] - 250/x[59])*x[43] == 0)
+    m.Equation(x[112] - (x[12] - 250/x[60])*x[44] == 0)
+    m.Equation(x[113] - (x[13] - 250/x[61])*x[45] == 0)
+    m.Equation(x[114] - (x[14] - 250/x[62])*x[46] == 0)
+    m.Equation(x[115] - (x[15] - 250/x[63])*x[47] == 0)
+    m.Equation(0.13*x[0] - 0.87*x[64] + x[65] == 3.3)
+    m.Equation(0.13*x[1] - 0.87*x[65] + x[66] == 3.3345)
+    m.Equation(0.13*x[2] - 0.87*x[66] + x[67] == 3.3695175)
+    m.Equation(0.13*x[3] - 0.87*x[67] + x[68] == 3.4050602625)
+    m.Equation(0.13*x[4] - 0.87*x[68] + x[69] == 3.4411361664375)
+    m.Equation(0.13*x[5] - 0.87*x[69] + x[70] == 3.47775320893406)
+    m.Equation(0.13*x[6] - 0.87*x[70] + x[71] == 3.51491950706807)
+    m.Equation(0.13*x[7] - 0.87*x[71] + x[72] == 3.55264329967409)
+    m.Equation(0.13*x[8] - 0.87*x[72] + x[73] == 3.5909329491692)
+    m.Equation(0.13*x[9] - 0.87*x[73] + x[74] == 3.62979694340674)
+    m.Equation(0.13*x[10] - 0.87*x[74] + x[75] == 3.66924389755784)
+    m.Equation(0.13*x[11] - 0.87*x[75] + x[76] == 3.70928255602121)
+    m.Equation(0.13*x[12] - 0.87*x[76] + x[77] == 3.74992179436153)
+    m.Equation(0.13*x[13] - 0.87*x[77] + x[78] == 3.79117062127695)
+    m.Equation(0.13*x[14] - 0.87*x[78] + x[79] == 3.8330381805961)
+    m.Equation(0.13*x[15] - 0.87*x[79] + x[80] == 3.87553375330505)
+    m.Equation(x[16] - x[82] - x[98] == 0)
+    m.Equation(x[17] - x[16] - x[83] == 0)
+    m.Equation(x[18] - x[17] - x[84] == 0)
+    m.Equation(x[19] - x[18] - x[85] == 0)
+    m.Equation(x[20] - x[19] - x[86] == 0)
+    m.Equation(x[21] - x[20] - x[87] == 0)
+    m.Equation(x[22] - x[21] - x[88] == 0)
+    m.Equation(x[23] - x[22] - x[89] == 0)
+    m.Equation(x[24] - x[23] - x[90] == 0)
+    m.Equation(x[25] - x[24] - x[91] == 0)
+    m.Equation(x[26] - x[25] - x[92] == 0)
+    m.Equation(x[27] - x[26] - x[93] == 0)
+    m.Equation(x[28] - x[27] - x[94] == 0)
+    m.Equation(x[29] - x[28] - x[95] == 0)
+    m.Equation(x[30] - x[29] - x[96] == 0)
+    m.Equation(x[31] - x[30] - x[97] == 0)
+    m.Equation(x[32] - x[65] + x[82] == 0)
+    m.Equation(x[33] - x[66] + x[83] == 0)
+    m.Equation(x[34] - x[67] + x[84] == 0)
+    m.Equation(x[35] - x[68] + x[85] == 0)
+    m.Equation(x[36] - x[69] + x[86] == 0)
+    m.Equation(x[37] - x[70] + x[87] == 0)
+    m.Equation(x[38] - x[71] + x[88] == 0)
+    m.Equation(x[39] - x[72] + x[89] == 0)
+    m.Equation(x[40] - x[73] + x[90] == 0)
+    m.Equation(x[41] - x[74] + x[91] == 0)
+    m.Equation(x[42] - x[75] + x[92] == 0)
+    m.Equation(x[43] - x[76] + x[93] == 0)
+    m.Equation(x[44] - x[77] + x[94] == 0)
+    m.Equation(x[45] - x[78] + x[95] == 0)
+    m.Equation(x[46] - x[79] + x[96] == 0)
+    m.Equation(x[47] - x[80] + x[97] == 0)
+    m.Equation(x[32] + x[48] - x[99] == 0)
+    m.Equation(x[33] - x[48] + x[49] == 0)
+    m.Equation(x[34] - x[49] + x[50] == 0)
+    m.Equation(x[35] - x[50] + x[51] == 0)
+    m.Equation(x[36] - x[51] + x[52] == 0)
+    m.Equation(x[37] - x[52] + x[53] == 0)
+    m.Equation(x[38] - x[53] + x[54] == 0)
+    m.Equation(x[39] - x[54] + x[55] == 0)
+    m.Equation(x[40] - x[55] + x[56] == 0)
+    m.Equation(x[41] - x[56] + x[57] == 0)
+    m.Equation(x[42] - x[57] + x[58] == 0)
+    m.Equation(x[43] - x[58] + x[59] == 0)
+    m.Equation(x[44] - x[59] + x[60] == 0)
+    m.Equation(x[45] - x[60] + x[61] == 0)
+    m.Equation(x[46] - x[61] + x[62] == 0)
+    m.Equation(x[47] - x[62] + x[63] == 0)
+    m.Minimize(-x[100] - 0.952380952380952*x[101] - 0.90702947845805*x[102] - 0.863837598531476*x[103]
+        - 0.822702474791882*x[104] - 0.783526166468459*x[105] - 0.746215396636628*x[106]
+        - 0.710681330130121*x[107] - 0.676839362028687*x[108] - 0.644608916217797*x[109]
+        - 0.613913253540759*x[110] - 0.584679289086437*x[111] - 0.556837418177559*x[112]
+        - 0.530321350645295*x[113] - 0.505067952995519*x[114] - 0.48101709809097*x[115])
+    m.options.IMODE = 3
+    return m
+
+
+if __name__ == "__main__":
+    m = build()
+    m.options.SOLVER = 3            # 1 APOPT, 2 BPOPT, 3 IPOPT, 4 CPOPT, or a solver name with an extension
+    m.options.SOLVER_EXTENSION = 0  # 0, "AMPLPY", "PYOMO", "RUST"
+    m.solve(disp=True)
+    print("objective", m.options.OBJFCNVAL)
+    m.cleanup()

@@ -1,0 +1,38 @@
+"""cvxnonsep_normcon20
+
+Set:          X1, SHOT test sets
+Application:  Test Problem
+Type:         MINLP, minimize
+Solver size:  21 variables (10 integer), 1 equation, 1 slack
+Model:        20 variables, 1 constraint (0 equalities), 20 linear or quadratic nonzeros
+Features:     convex; mixed integer; inequality constraints only; nonlinear constraints; functions: sqrt
+Reference:    -21.7491483119, optimal (SCIP on the source file)
+Checked:      model equals the source; same answer
+Source:       cvxnonsep_normcon20.nl
+"""
+from gekko import GEKKO
+
+
+def build(remote=False, relax=False):
+    m = GEKKO(remote=remote)
+    integer = not relax
+    x = []
+    x += [m.Var(0, lb=0, ub=5) for _ in range(10)]
+    x += [m.Var(0, lb=0, ub=5, integer=integer) for _ in range(10)]
+    m.Equation(m.sqrt(x[10]**2 + x[11]**2 + x[12]**2 + x[13]**2 + x[14]**2 + x[15]**2 + x[16]**2 + x[17]**2 + x[18]**2
+        + x[19]**2 + x[0]**2 + x[1]**2 + x[2]**2 + x[3]**2 + x[4]**2 + x[5]**2 + x[6]**2 + x[7]**2
+        + x[8]**2 + x[9]**2 + 0.0001) <= 10)
+    m.Minimize(-(0.175*x[10]) - 0.39*x[11] - 0.83*x[12] - 0.805*x[13] - 0.06*x[14] - 0.4*x[15] - 0.52*x[16]
+        - 0.415*x[17] - 0.655*x[18] - 0.63*x[19] - 0.29*x[0] - 0.43*x[1] - 0.015*x[2] - 0.985*x[3]
+        - 0.165*x[4] - 0.105*x[5] - 0.37*x[6] - 0.2*x[7] - 0.49*x[8] - 0.34*x[9])
+    m.options.IMODE = 3
+    return m
+
+
+if __name__ == "__main__":
+    m = build()
+    m.options.SOLVER = 1            # 1 APOPT, 2 BPOPT, 3 IPOPT, 4 CPOPT, or a solver name with an extension
+    m.options.SOLVER_EXTENSION = 0  # 0, "AMPLPY", "PYOMO", "RUST"
+    m.solve(disp=True)
+    print("objective", m.options.OBJFCNVAL)
+    m.cleanup()

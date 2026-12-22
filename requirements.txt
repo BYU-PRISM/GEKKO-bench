@@ -1,0 +1,5 @@
+gekko>=1.3.3
+# used by some native example scripts (sets EX, TR, CO)
+matplotlib
+scipy
+pandas

@@ -1,0 +1,147 @@
+"""QPLIB_2430
+
+Set:          Q2, QPLIB
+Application:  quadratic program submitted to QPLIB; application not documented by the source
+Type:         NLP, minimize
+Solver size:  125 variables (0 integer), 92 equations, 0 slacks
+Model:        125 variables, 92 constraints (92 equalities), 686 linear or quadratic nonzeros
+Features:     nonconvex; equality constraints only; quadratic constraints
+Reference:    -3.256119092, best known (QPLIB qplib.solu)
+Checked:      model equals the source; the published solution is feasible in the Gekko model with the same
+              objective; no solver tried here reached it
+Source:       QPLIB_2430.qplib
+"""
+from gekko import GEKKO
+
+
+def build(remote=False, relax=False):
+    m = GEKKO(remote=remote)
+    x = []
+    x += [m.Var(0, lb=0, ub=10) for _ in range(44)]
+    x += [m.Var(0, lb=0, ub=10000) for _ in range(15)]
+    x += [m.Var(0, lb=0, ub=1000) for _ in range(40)]
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x.append(m.Var(0, lb=0, ub=10))
+    x.append(m.Var(0, lb=0, ub=10000))
+    x += [m.Var(0, lb=0, ub=1000) for _ in range(6)]
+    m.Equation(-x[59] - x[60] - x[61] - x[62] - x[63] == -100)
+    m.Equation(x[64] - x[59] - x[65] - x[66] - x[67] - x[68] - x[69] == 0)
+    m.Equation(x[70] - x[60] - x[71] - x[72] - x[73] - x[74] - x[75] == 0)
+    m.Equation(x[76] - x[61] - x[77] - x[78] - x[79] - x[80] - x[81] == 0)
+    m.Equation(x[82] - x[62] - x[83] - x[84] - x[85] - x[86] - x[87] == 0)
+    m.Equation(x[88] - x[63] - x[89] - x[90] - x[91] - x[92] - x[93] == 0)
+    m.Equation(x[94] - x[64] == 0)
+    m.Equation(x[95] - x[70] == 0)
+    m.Equation(x[96] - x[76] == 0)
+    m.Equation(x[97] - x[82] == 0)
+    m.Equation(x[98] - x[88] == 0)
+    m.Equation(x[100] - 0.6*x[99] == 0)
+    m.Equation(x[102] - 0.6*x[101] == 0)
+    m.Equation(x[104] - 0.6*x[103] == 0)
+    m.Equation(x[106] - 0.6*x[105] == 0)
+    m.Equation(x[108] - 0.6*x[107] == 0)
+    m.Equation(x[110] - 0.6*x[109] == 0)
+    m.Equation(x[112] - 0.6*x[111] == 0)
+    m.Equation(x[114] - 0.6*x[113] == 0)
+    m.Equation(x[116] - 0.6*x[115] == 0)
+    m.Equation(x[118] - 0.6*x[117] == 0)
+    m.Equation(x[94] - x[65] - x[71] - x[77] - x[83] - x[89] - x[119] == 0)
+    m.Equation(x[95] - x[66] - x[72] - x[78] - x[84] - x[90] - x[120] == 0)
+    m.Equation(x[96] - x[67] - x[73] - x[79] - x[85] - x[91] - x[121] == 0)
+    m.Equation(x[97] - x[68] - x[74] - x[80] - x[86] - x[92] - x[122] == 0)
+    m.Equation(x[98] - x[69] - x[75] - x[81] - x[87] - x[93] - x[123] == 0)
+    m.Equation(x[124] - x[119] - x[120] - x[121] - x[122] - x[123] == 0)
+    m.Equation(x[0]*x[64] - 6*x[59] - x[65]*x[109] - x[66]*x[111] - x[67]*x[113] - x[68]*x[115] - x[69]*x[117] == 0)
+    m.Equation(x[5]*x[70] - 6*x[60] - x[71]*x[109] - x[72]*x[111] - x[73]*x[113] - x[74]*x[115] - x[75]*x[117] == 0)
+    m.Equation(x[10]*x[76] - 6*x[61] - x[77]*x[109] - x[78]*x[111] - x[79]*x[113] - x[80]*x[115] - x[81]*x[117] == 0)
+    m.Equation(x[15]*x[82] - 6*x[62] - x[83]*x[109] - x[84]*x[111] - x[85]*x[113] - x[86]*x[115] - x[87]*x[117] == 0)
+    m.Equation(x[20]*x[88] - 6*x[63] - x[89]*x[109] - x[90]*x[111] - x[91]*x[113] - x[92]*x[115] - x[93]*x[117] == 0)
+    m.Equation(x[49] - x[109]**2 == 0)
+    m.Equation(x[50] - x[111]**2 == 0)
+    m.Equation(x[51] - x[113]**2 == 0)
+    m.Equation(x[52] - x[115]**2 == 0)
+    m.Equation(x[53] - x[117]**2 == 0)
+    m.Equation(x[54] - 0.1*x[99]**2 == 0)
+    m.Equation(x[55] - 0.1*x[101]**2 == 0)
+    m.Equation(x[56] - 0.1*x[103]**2 == 0)
+    m.Equation(x[57] - 0.1*x[105]**2 == 0)
+    m.Equation(x[58] - 0.1*x[107]**2 == 0)
+    m.Equation(0.3*x[124] - x[109]*x[119] - x[111]*x[120] - x[113]*x[121] - x[115]*x[122] - x[117]*x[123] == 0)
+    m.Equation(x[1]*x[64] - x[65]*x[99] - x[66]*x[101] - x[67]*x[103] - x[68]*x[105] - x[69]*x[107] == 0)
+    m.Equation(x[2]*x[64] - x[25]*x[65] - x[28]*x[66] - x[31]*x[67] - x[34]*x[68] - x[37]*x[69] == 0)
+    m.Equation(x[3]*x[64] - x[26]*x[65] - x[29]*x[66] - x[32]*x[67] - x[35]*x[68] - x[38]*x[69] == 0)
+    m.Equation(x[4]*x[64] - x[27]*x[65] - x[30]*x[66] - x[33]*x[67] - x[36]*x[68] - x[39]*x[69] == 0)
+    m.Equation(x[6]*x[70] - x[71]*x[99] - x[72]*x[101] - x[73]*x[103] - x[74]*x[105] - x[75]*x[107] == 0)
+    m.Equation(x[7]*x[70] - x[25]*x[71] - x[28]*x[72] - x[31]*x[73] - x[34]*x[74] - x[37]*x[75] == 0)
+    m.Equation(x[8]*x[70] - x[26]*x[71] - x[29]*x[72] - x[32]*x[73] - x[35]*x[74] - x[38]*x[75] == 0)
+    m.Equation(x[9]*x[70] - x[27]*x[71] - x[30]*x[72] - x[33]*x[73] - x[36]*x[74] - x[39]*x[75] == 0)
+    m.Equation(x[11]*x[76] - x[77]*x[99] - x[78]*x[101] - x[79]*x[103] - x[80]*x[105] - x[81]*x[107] == 0)
+    m.Equation(x[12]*x[76] - x[25]*x[77] - x[28]*x[78] - x[31]*x[79] - x[34]*x[80] - x[37]*x[81] == 0)
+    m.Equation(x[13]*x[76] - x[26]*x[77] - x[29]*x[78] - x[32]*x[79] - x[35]*x[80] - x[38]*x[81] == 0)
+    m.Equation(x[14]*x[76] - x[27]*x[77] - x[30]*x[78] - x[33]*x[79] - x[36]*x[80] - x[39]*x[81] == 0)
+    m.Equation(x[16]*x[82] - x[83]*x[99] - x[84]*x[101] - x[85]*x[103] - x[86]*x[105] - x[87]*x[107] == 0)
+    m.Equation(x[17]*x[82] - x[25]*x[83] - x[28]*x[84] - x[31]*x[85] - x[34]*x[86] - x[37]*x[87] == 0)
+    m.Equation(x[18]*x[82] - x[26]*x[83] - x[29]*x[84] - x[32]*x[85] - x[35]*x[86] - x[38]*x[87] == 0)
+    m.Equation(x[19]*x[82] - x[27]*x[83] - x[30]*x[84] - x[33]*x[85] - x[36]*x[86] - x[39]*x[87] == 0)
+    m.Equation(x[21]*x[88] - x[89]*x[99] - x[90]*x[101] - x[91]*x[103] - x[92]*x[105] - x[93]*x[107] == 0)
+    m.Equation(x[22]*x[88] - x[25]*x[89] - x[28]*x[90] - x[31]*x[91] - x[34]*x[92] - x[37]*x[93] == 0)
+    m.Equation(x[23]*x[88] - x[26]*x[89] - x[29]*x[90] - x[32]*x[91] - x[35]*x[92] - x[38]*x[93] == 0)
+    m.Equation(x[24]*x[88] - x[27]*x[89] - x[30]*x[90] - x[33]*x[91] - x[36]*x[92] - x[39]*x[93] == 0)
+    m.Equation(x[44]*x[49] - x[0]*x[64] + x[44]*x[110] + x[94]*x[109] == 0)
+    m.Equation(x[44]*x[54] - x[1]*x[64] - x[44]*x[49] + x[44]*x[100] + x[94]*x[99] == 0)
+    m.Equation(x[25]*x[94] - x[2]*x[64] - x[44]*x[100] == 0)
+    m.Equation(x[26]*x[94] - x[3]*x[64] - x[44]*x[110] == 0)
+    m.Equation(x[27]*x[94] - x[4]*x[64] - x[44]*x[54] == 0)
+    m.Equation(x[45]*x[50] - x[5]*x[70] + x[45]*x[112] + x[95]*x[111] == 0)
+    m.Equation(x[45]*x[55] - x[6]*x[70] - x[45]*x[50] + x[45]*x[102] + x[95]*x[101] == 0)
+    m.Equation(x[28]*x[95] - x[7]*x[70] - x[45]*x[102] == 0)
+    m.Equation(x[29]*x[95] - x[8]*x[70] - x[45]*x[112] == 0)
+    m.Equation(x[30]*x[95] - x[9]*x[70] - x[45]*x[55] == 0)
+    m.Equation(x[46]*x[51] - x[10]*x[76] + x[46]*x[114] + x[96]*x[113] == 0)
+    m.Equation(x[46]*x[56] - x[11]*x[76] - x[46]*x[51] + x[46]*x[104] + x[96]*x[103] == 0)
+    m.Equation(x[31]*x[96] - x[12]*x[76] - x[46]*x[104] == 0)
+    m.Equation(x[32]*x[96] - x[13]*x[76] - x[46]*x[114] == 0)
+    m.Equation(x[33]*x[96] - x[14]*x[76] - x[46]*x[56] == 0)
+    m.Equation(x[47]*x[52] - x[15]*x[82] + x[47]*x[116] + x[97]*x[115] == 0)
+    m.Equation(x[47]*x[57] - x[16]*x[82] - x[47]*x[52] + x[47]*x[106] + x[97]*x[105] == 0)
+    m.Equation(x[34]*x[97] - x[17]*x[82] - x[47]*x[106] == 0)
+    m.Equation(x[35]*x[97] - x[18]*x[82] - x[47]*x[116] == 0)
+    m.Equation(x[36]*x[97] - x[19]*x[82] - x[47]*x[57] == 0)
+    m.Equation(x[48]*x[53] - x[20]*x[88] + x[48]*x[118] + x[98]*x[117] == 0)
+    m.Equation(x[48]*x[58] - x[21]*x[88] - x[48]*x[53] + x[48]*x[108] + x[98]*x[107] == 0)
+    m.Equation(x[37]*x[98] - x[22]*x[88] - x[48]*x[108] == 0)
+    m.Equation(x[38]*x[98] - x[23]*x[88] - x[48]*x[118] == 0)
+    m.Equation(x[39]*x[98] - x[24]*x[88] - x[48]*x[58] == 0)
+    m.Equation(x[40]*x[124] - x[99]*x[119] - x[101]*x[120] - x[103]*x[121] - x[105]*x[122] - x[107]*x[123] == 0)
+    m.Equation(x[41]*x[124] - x[25]*x[119] - x[28]*x[120] - x[31]*x[121] - x[34]*x[122] - x[37]*x[123] == 0)
+    m.Equation(x[42]*x[124] - x[26]*x[119] - x[29]*x[120] - x[32]*x[121] - x[35]*x[122] - x[38]*x[123] == 0)
+    m.Equation(x[43]*x[124] - x[27]*x[119] - x[30]*x[120] - x[33]*x[121] - x[36]*x[122] - x[39]*x[123] == 0)
+    m.Minimize(-x[41])
+    m.options.IMODE = 3
+    return m
+
+
+if __name__ == "__main__":
+    m = build()
+    m.options.SOLVER = 3            # 1 APOPT, 2 BPOPT, 3 IPOPT, 4 CPOPT, or a solver name with an extension
+    m.options.SOLVER_EXTENSION = 0  # 0, "AMPLPY", "PYOMO", "RUST"
+    m.solve(disp=True)
+    print("objective", m.options.OBJFCNVAL)
+    m.cleanup()

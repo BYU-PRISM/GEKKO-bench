@@ -1,0 +1,47 @@
+"""ex6_2_11
+
+Set:          X2, MINLPLib
+Application:  phase and chemical equilibrium, Gibbs energy minimization
+Type:         NLP, minimize
+Solver size:  3 variables (0 integer), 1 equation, 0 slacks
+Model:        3 variables, 1 constraint (1 equalities), 3 linear or quadratic nonzeros
+Features:     nonconvex; equality constraints only; functions: log division
+Reference:    -2.672407762e-06, best known (MINLPLib metadata)
+Checked:      model equals the source; same answer
+Source:       ex6_2_11.nl
+"""
+from gekko import GEKKO
+
+
+def build(remote=False, relax=False):
+    m = GEKKO(remote=remote)
+    x = []
+    x.append(m.Var(0.00565, lb=1e-06, ub=1))
+    x.append(m.Var(0.99054, lb=1e-06, ub=1))
+    x.append(m.Var(0.00381, lb=1e-06, ub=1))
+    m.Equation(x[0] + x[1] + x[2] == 1)
+    m.Minimize(m.log(2.1055*x[0] + 3.1878*x[1] + 0.92*x[2])*(15.3261663216011*x[0] + 23.2043471859416*x[1] + 6.69678129464404*x[2])
+        + 1.04055250396734*x[0] - 2.24199441248417*x[1] + 3.1618173099828*x[2]
+        + 6.4661663216011*(m.log(x[0]/(2.1055*x[0] + 3.1878*x[1] + 0.92*x[2]))*x[0])
+        + 12.2043471859416*(m.log(x[1]/(2.1055*x[0] + 3.1878*x[1] + 0.92*x[2]))*x[1])
+        + 0.696781294644034*(m.log(x[2]/(2.1055*x[0] + 3.1878*x[1] + 0.92*x[2]))*x[2])
+        + 9.86*(m.log(x[0]/(1.972*x[0] + 2.4*x[1] + 1.4*x[2]))*x[0])
+        + 12*(m.log(x[1]/(1.972*x[0] + 2.4*x[1] + 1.4*x[2]))*x[1])
+        + 7*(m.log(x[2]/(1.972*x[0] + 2.4*x[1] + 1.4*x[2]))*x[2])
+        + m.log(1.972*x[0] + 2.4*x[1] + 1.4*x[2])*(1.972*x[0] + 2.4*x[1] + 1.4*x[2])
+        + 1.972*(m.log(x[0]/(1.972*x[0] + 0.283910843616504*x[1] + 3.02002220174195*x[2]))*x[0])
+        + 2.4*(m.log(x[1]/(1.45991339466884*x[0] + 2.4*x[1] + 0.415073537580851*x[2]))*x[1])
+        + 1.4*(m.log(x[2]/(0.602183324335333*x[0] + 0.115623371371275*x[1] + 1.4*x[2]))*x[2])
+        - 17.2981663216011*(m.log(x[0])*x[0]) - 25.6043471859416*(m.log(x[1])*x[1])
+        - 8.09678129464404*(m.log(x[2])*x[2]))
+    m.options.IMODE = 3
+    return m
+
+
+if __name__ == "__main__":
+    m = build()
+    m.options.SOLVER = 3            # 1 APOPT, 2 BPOPT, 3 IPOPT, 4 CPOPT, or a solver name with an extension
+    m.options.SOLVER_EXTENSION = 0  # 0, "AMPLPY", "PYOMO", "RUST"
+    m.solve(disp=True)
+    print("objective", m.options.OBJFCNVAL)
+    m.cleanup()
