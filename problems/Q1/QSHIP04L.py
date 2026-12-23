@@ -1241,7 +1241,7 @@ def build(remote=False, relax=False):
 if __name__ == "__main__":
     m = build()
     m.options.SOLVER = 3            # 1 APOPT, 2 BPOPT, 3 IPOPT, 4 CPOPT, or a solver name with an extension
-    m.options.SOLVER_EXTENSION = 0  # 0, "AMPLPY", "PYOMO", "RUST"
+    m.options.SOLVER_EXTENSION = 0  # 0, "AMPLPY", "PYOMO", "EOPT"
     m.solve(disp=True)
     print("objective", m.options.OBJFCNVAL)
     m.cleanup()

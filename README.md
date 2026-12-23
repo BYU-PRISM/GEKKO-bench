@@ -35,7 +35,7 @@ so a solver that a later Gekko supports needs no change here.
 | CPOPT | `--solver 4` | Needs a Gekko release that includes it. Not tested here. |
 | Pyomo solvers | `--extension PYOMO --solver ipopt` (or `cbc`, ...) | IPOPT and CBC tested. Needs `pyomo` and the solver on the path. Pyomo's HiGHS interface fails in Gekko's converter. |
 | AMPL solvers | `--extension AMPLPY --solver highs` | Needs `amplpy`. Not tested here. |
-| Rust | `--extension RUST --solver ipopt` | **Gekko 1.3.3 rejects this value** ("Solver extension library not recognized"). It works once Gekko accepts it. |
+| EOPT | `--extension EOPT` | The engine embedded in Gekko, for LP, QP, MILP, MIQP, NLP and MINLP. **Needs Gekko 1.4.1 or later**; older releases stop with an error. It ignores `--solver` and does not support every feature of the native scripts, such as discrete state space. The smoke suite was run with a 1.4.1 build: 50 of 50 match. Gekko 1.4.0 called this engine `RUST`. |
 
 More settings: `--option MAX_ITER=1000` for anything in `m.options`, `--solver-option "minlp_gap_tol 1e-4"` for `m.solver_options`,
 and `--apm-exe PATH` for another local `apm` program (needs a Gekko that reads `GEKKO_APM_EXE`).
@@ -45,10 +45,10 @@ To change the solver inside a script, edit the two marked lines at the end:
 ```python
 m = build()                         # build(relax=True) drops integrality
 m.options.SOLVER = 3                # or a solver name with an extension
-m.options.SOLVER_EXTENSION = 0      # 0, "AMPLPY", "PYOMO", "RUST"
+m.options.SOLVER_EXTENSION = 0      # 0, "AMPLPY", "PYOMO", "EOPT"
 ```
 
-Limits of the extensions in Gekko 1.3.3: they solve steady-state models only, so the dynamic EX, TR and CO problems need a built-in solver.
+Limits of the AMPLPY and PYOMO extensions in Gekko 1.3.3: they solve steady-state models only, so the dynamic EX, TR and CO problems need a built-in solver.
 Pyomo also rejects the few models that have a constraint made only of fixed variables.
 
 The `compared` column of the result file says:

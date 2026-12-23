@@ -4,7 +4,7 @@
   python run.py L1/afiro N1/hs071 --solver 3              IPOPT
   python run.py --suite smoke --solver 1 --jobs 4         a suite with APOPT
   python run.py --set M1 --solver cbc --extension PYOMO   external solver through a Gekko extension
-  python run.py --set N1 --solver ipopt --extension RUST  passed to m.options.SOLVER_EXTENSION unchanged
+  python run.py --set N1 --extension EOPT                 EOPT, the engine embedded in Gekko 1.4.1 and later
   python run.py --set L4 --solver 3                       MILP scripts with integrality relaxed
   python run.py --type MINLP --max-vars 200 --solver 1 --timeout 60 --out results.csv
   python run.py --list --set X2
@@ -78,6 +78,11 @@ def apply(m, job):
         m.solver_options = list(job["solver_options"])
 
 
+def converted(job):
+    """AMPLPY and Pyomo convert the model to another format; EOPT and the built-in solvers report results the Gekko way"""
+    return str(job["extension"] or "").strip().upper() in ("1", "2", "AMPL", "AMPLPY", "PYOMO")
+
+
 def sizes(text):
     r = {}
     for k, p in SIZE.items():
@@ -103,7 +108,7 @@ def solve_translated(job, rec):
     try:
         with contextlib.redirect_stdout(out):
             m.solve(disp=True)
-        rec["status"] = "solved" if m.options.APPSTATUS == 1 or job["extension"] else "failed"
+        rec["status"] = "solved" if m.options.APPSTATUS == 1 or converted(job) else "failed"
     except Exception as e:
         rec["status"], rec["message"] = "failed", " ".join(str(e).split())[:200]
     rec["wall_time"] = round(time.time() - t, 3)
@@ -113,14 +118,14 @@ def solve_translated(job, rec):
         rec["status"], rec["message"] = "failed", "objective is not a finite number"
     if rec["status"] == "solved":
         f = float(m.options.OBJFCNVAL)
-        # the built-in solvers minimize -f for a maximization; the extensions report f
-        if not job["extension"] and m._objectives and str(m._objectives[0]).startswith("maximize"):
+        # the built-in solvers and EOPT minimize -f for a maximization; AMPLPY and Pyomo report f
+        if not converted(job) and m._objectives and str(m._objectives[0]).startswith("maximize"):
             f = -f
         rec["objective"] = f + 0.0
         one = lambda v: float(v.value[0]) if hasattr(v.value, "__len__") else float(v.value)
         whole = [one(v) for v in m._variables if v.name.startswith("int_")]
         rec["integer_error"] = max((abs(v - round(v)) for v in whole), default=0.0)
-        if not job["extension"]:
+        if not converted(job):
             rec["iterations"], rec["solver_time"] = m.options.ITERATIONS, m.options.SOLVETIME
         if job.get("values"):
             json.dump({"vars": [one(v) for v in m._variables]}, open(job["values"], "w"))
@@ -153,7 +158,7 @@ def solve_native(job, rec):
         try:
             with contextlib.redirect_stdout(out):
                 solve(self, **k)
-            r["ok"] = self.options.APPSTATUS == 1 or bool(job["extension"])
+            r["ok"] = self.options.APPSTATUS == 1 or converted(job)
             r["objective"] = float(self.options.OBJFCNVAL)
         finally:
             r["time"] = time.time() - t
@@ -264,7 +269,7 @@ def main():
     a.add_argument("--type", action="append", default=[], help="LP, QP, MILP, MIQP, NLP, MINLP")
     a.add_argument("--max-vars", type=int)
     a.add_argument("--solver", help="0-4, or a solver name when an extension is used")
-    a.add_argument("--extension", help="m.options.SOLVER_EXTENSION: AMPLPY, PYOMO, RUST, ...")
+    a.add_argument("--extension", help="m.options.SOLVER_EXTENSION: AMPLPY, PYOMO, EOPT, ...")
     a.add_argument("--option", action="append", default=[], metavar="NAME=VALUE", help="any m.options setting, e.g. MAX_ITER=1000")
     a.add_argument("--solver-option", action="append", default=[], metavar="'name value'", help="entry of m.solver_options")
     a.add_argument("--apm-exe", help="another local apm executable (GEKKO_APM_EXE; needs a Gekko that supports it)")
